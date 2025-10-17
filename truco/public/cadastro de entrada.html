@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>League of Legends - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.contentstack.io/v3/assets/blt731acb42bb3d1659/blt5f6bf9f3090fdb78/5f2062f5df28b965bc3b9b1d/2020_Worlds_Key_Art_16x9.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #f0e6d2;
+        }
+
+        .login-container {
+            background-color: rgba(1, 10, 19, 0.85);
+            border: 1px solid #463714;
+            border-radius: 4px;
+            width: 380px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            letter-spacing: 3px;
+            color: #c8aa6e;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .logo h2 {
+            font-size: 18px;
+            letter-spacing: 2px;
+            color: #c8aa6e;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #cdbe91;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background-color: #091428;
+            border: 1px solid #463714;
+            border-radius: 4px;
+            color: #f0e6d2;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #c8aa6e;
+            box-shadow: 0 0 5px rgba(200, 170, 110, 0.5);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .checkbox-group input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .checkbox-group label {
+            font-size: 14px;
+            color: #cdbe91;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to bottom, #1e2328, #0a1428);
+            border: 1px solid #463714;
+            border-radius: 4px;
+            color: #f0e6d2;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .login-button:hover {
+            background: linear-gradient(to bottom, #2d3740, #0a1428);
+            border-color: #c8aa6e;
+            box-shadow: 0 0 10px rgba(200, 170, 110, 0.3);
+        }
+
+        .links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .links a {
+            color: #c8aa6e;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .links a:hover {
+            color: #f0e6d2;
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #5b5a56;
+        }
+
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .language-selector select {
+            background-color: #091428;
+            border: 1px solid #463714;
+            color: #cdbe91;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="language-selector">
+        <select>
+            <option>Português (BR)</option>
+            <option>English (US)</option>
+            <option>Español (ES)</option>
+        </select>
+    </div>
+
+    <div class="login-container">
+        <div class="logo">
+            <h1>League</h1>
+            <h2>Legends</h2>
+        </div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">Nome de Usuário</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="autologin" name="autologin">
+                <label for="autologin">AutoLogin</label>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="show-window" name="show-window" checked>
+                <label for="show-window">Show window on start</label>
+            </div>
+
+            <button type="submit" class="login-button">Start</button>
+        </form>
+
+        <div class="links">
+            <a href="#">Criar Conta</a>
+            <a href="#">Esqueceu a Senha?</a>
+        </div>
+
+        <div class="footer">
+            <p>© 2023 Riot Games, Inc. League of Legends e todos os logotipos relacionados são marcas comerciais, marcas de serviço e/ou marcas registradas da Riot Games, Inc.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Aqui você normalmente faria uma requisição para autenticar o usuário
+            alert(`Tentativa de login com:\nUsuário: ${username}\nSenha: ${password}`);
+        });
+    </script>
+</body>
+</html>
